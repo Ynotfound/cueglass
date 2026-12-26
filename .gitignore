@@ -1,0 +1,13 @@
+node_modules/
+.venv/
+.cache/
+.env
+*.log
+*.gguf
+__pycache__/
+*.pyc
+/out*/
+/run*/
+*.zip
+vendor/
+models/
