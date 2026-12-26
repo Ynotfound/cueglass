@@ -1,0 +1,17 @@
+{
+  "name": "cueglass",
+  "version": "1.0.0",
+  "type": "module",
+  "private": true,
+  "description": "Review EN → ZH tutorial subtitles against local Spark-X2.6 action labels, values and timing.",
+  "license": "MIT",
+  "engines": {
+    "node": ">=22.14"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "demo": "node cueglass.mjs run examples/cut.en.srt examples/cut.zh.srt out",
+    "verify": "node cueglass.mjs verify out",
+    "score": "node tests/score.mjs out tests/cut.key.json"
+  }
+}

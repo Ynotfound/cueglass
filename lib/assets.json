@@ -1,0 +1,25 @@
+{
+  "harness": {
+    "repo": "XHToken/spark-ace-harness",
+    "revision": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6"
+  },
+  "model": {
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q8_0.gguf",
+    "license": "Apache-2.0",
+    "size_bytes": 1820113440,
+    "sha256": "8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4"
+  },
+  "llama": {
+    "release": "b13368",
+    "windowsVulkan": {
+      "asset": "llama-b13368-bin-win-vulkan-x64.zip",
+      "url": "https://github.com/ggml-org/llama.cpp/releases/download/b13368/llama-b13368-bin-win-vulkan-x64.zip",
+      "size": 30696248,
+      "sha256": "77549767d85ad0fa04d8c5823394baad7b24ee032e2f444b065c65d51e125a07",
+      "executable": "llama-server.exe",
+      "members": 53
+    }
+  }
+}

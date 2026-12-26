@@ -1,0 +1,246 @@
+{
+  "version": 1,
+  "script": "scripts/audit.py",
+  "operations": {
+    "align": {
+      "tool": "op_cueglass_align",
+      "function": "align",
+      "description": "Connect English and Chinese SRT cues by their time overlaps and retain missing partners.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "source.srt"
+          },
+          "target": {
+            "type": "string",
+            "const": "target.srt"
+          },
+          "index": {
+            "type": "string",
+            "const": "aligned.json"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "index"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "source",
+        "target"
+      ],
+      "writes": [
+        "index"
+      ],
+      "args": [
+        {
+          "parameter": "source",
+          "read": "path"
+        },
+        {
+          "parameter": "target",
+          "read": "path"
+        },
+        {
+          "parameter": "index",
+          "read": "inline"
+        }
+      ],
+      "summary_fields": [
+        "intervals",
+        "paired",
+        "sourceCues",
+        "targetCues"
+      ]
+    },
+    "review": {
+      "tool": "op_cueglass_review",
+      "function": "review",
+      "description": "Compare measured quantities and Spark action labels. Emit an offline review queue without changing subtitles.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "index": {
+            "type": "string",
+            "const": "aligned.json"
+          },
+          "decisions": {
+            "type": "string",
+            "const": "spark.json"
+          },
+          "template": {
+            "type": "string",
+            "const": "view.html"
+          },
+          "csv_file": {
+            "type": "string",
+            "const": "review.csv"
+          },
+          "data_file": {
+            "type": "string",
+            "const": "review.json"
+          },
+          "page": {
+            "type": "string",
+            "const": "review.html"
+          }
+        },
+        "required": [
+          "index",
+          "decisions",
+          "template",
+          "csv_file",
+          "data_file",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "index",
+        "decisions",
+        "template"
+      ],
+      "writes": [
+        "csv_file",
+        "data_file",
+        "page"
+      ],
+      "args": [
+        {
+          "parameter": "index",
+          "read": "path"
+        },
+        {
+          "parameter": "decisions",
+          "read": "path"
+        },
+        {
+          "parameter": "template",
+          "read": "path"
+        },
+        {
+          "parameter": "csv_file",
+          "read": "inline"
+        },
+        {
+          "parameter": "data_file",
+          "read": "inline"
+        },
+        {
+          "parameter": "page",
+          "read": "inline"
+        }
+      ],
+      "summary_fields": [
+        "intervals",
+        "queued",
+        "opposites",
+        "quantities",
+        "unpaired"
+      ]
+    },
+    "verify": {
+      "tool": "op_cueglass_verify",
+      "function": "verify",
+      "description": "Rebuild every row from the two sources and compare with the CSV, embedded data and standalone report.",
+      "parameters": {
+        "type": "object",
+        "properties": {
+          "source": {
+            "type": "string",
+            "const": "source.srt"
+          },
+          "target": {
+            "type": "string",
+            "const": "target.srt"
+          },
+          "index": {
+            "type": "string",
+            "const": "aligned.json"
+          },
+          "decisions": {
+            "type": "string",
+            "const": "spark.json"
+          },
+          "template": {
+            "type": "string",
+            "const": "view.html"
+          },
+          "csv_file": {
+            "type": "string",
+            "const": "review.csv"
+          },
+          "data_file": {
+            "type": "string",
+            "const": "review.json"
+          },
+          "page": {
+            "type": "string",
+            "const": "review.html"
+          }
+        },
+        "required": [
+          "source",
+          "target",
+          "index",
+          "decisions",
+          "template",
+          "csv_file",
+          "data_file",
+          "page"
+        ],
+        "additionalProperties": false
+      },
+      "reads": [
+        "source",
+        "target",
+        "index",
+        "decisions",
+        "template",
+        "csv_file",
+        "data_file",
+        "page"
+      ],
+      "writes": [],
+      "args": [
+        {
+          "parameter": "source",
+          "read": "path"
+        },
+        {
+          "parameter": "target",
+          "read": "path"
+        },
+        {
+          "parameter": "index",
+          "read": "path"
+        },
+        {
+          "parameter": "decisions",
+          "read": "path"
+        },
+        {
+          "parameter": "template",
+          "read": "path"
+        },
+        {
+          "parameter": "csv_file",
+          "read": "path"
+        },
+        {
+          "parameter": "data_file",
+          "read": "path"
+        },
+        {
+          "parameter": "page",
+          "read": "path"
+        }
+      ],
+      "summary_fields": []
+    }
+  }
+}
