@@ -1,0 +1,417 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'; base-uri 'none'; form-action 'none'; connect-src 'none'; object-src 'none'">
+<title>Cueglass • Subtitle review</title>
+<style>
+:root{--ink:#132d35;--weak:#50646a;--paper:#f4f5f1;--line:#d7dfdb;--accent:#bd391e;--apricot:#ffede6;--teal:#00695a;--tint:#e0f3ea;--mono:"Cascadia Mono","SFMono-Regular",Consolas,monospace;--sans:Inter,"Segoe UI",system-ui,"Microsoft YaHei",sans-serif}
+*{box-sizing:border-box}body,h1,h2,h3,p,figure{margin:0}body{background:var(--paper);color:var(--ink);font:15px/1.48 var(--sans);text-rendering:optimizeLegibility}button,input,select,textarea{font:inherit;color:inherit}button{background:white;border:1px solid var(--line);border-radius:8px;cursor:pointer;font-size:14px;font-weight:600;padding:9px 14px}button:hover{border-color:var(--teal);background:#f2faf5}button:disabled{cursor:default;opacity:.48}button:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #07987f;outline-offset:3px}
+[hidden]{display:none!important}::selection{background:#b5f6e8}strong,b{font-weight:650}
+.wrap{width:min(1400px,96%);margin:auto;padding:0 clamp(0px,1.8vw,26px)}
+header{border-bottom:1px solid #cfd9d5;background:#fff}
+.head,.cluster,.spread,.stage-nav,.tagline,.meter,.issue,.brand,.tags,.numbers,.focus-meta,.rowhead,.evidence-title,.timeline,.axis,.side-head{display:flex;align-items:center}
+.head,.spread,.axis,.rowhead,.side-head{justify-content:space-between}
+.head{min-height:73px;gap:18px}.cluster{gap:9px}.brand{gap:11px;font-size:24px;letter-spacing:-1.2px;font-weight:760}.brand svg{flex-shrink:0}
+.subbrand{font-weight:450;letter-spacing:0;border-left:1px solid var(--line);font-size:14px;padding:4px 0 4px 19px;margin-left:8px;color:var(--weak)}
+.mono,.eyebrow,.ticks,.at,.seq,.runmeta,.mini{font-family:var(--mono);font-variant-numeric:tabular-nums}
+.eyebrow,.mini{font-weight:600;font-size:12px;letter-spacing:1.35px;text-transform:uppercase}.mini{letter-spacing:.55px;font-size:11px}
+.online{font-size:13px;color:var(--teal);font-weight:650;margin-right:9px;display:flex;align-items:center;gap:8px}
+.online:before{content:"";background:#168974;border-radius:50%;width:8px;height:8px;box-shadow:0 0 0 4px #e4f3ee}
+.primary,button.selected{background:var(--ink);border-color:var(--ink);color:white}.primary:hover,button.selected:hover{background:#24444b}
+.stage-nav{gap:6px;flex-wrap:wrap;margin:21px auto 0;padding:6px;background:#e5ebe7;border-radius:12px}
+.stage-nav button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1 1 auto;color:var(--weak);border-color:transparent;background:transparent;font-weight:600}
+.stage-nav button span{font-family:var(--mono);font-size:12px;font-weight:500}
+.stage-nav button.selected{background:white;box-shadow:0 1px 5px #243a3214;color:var(--ink)}
+.stage-nav button.selected span{color:var(--teal);font-weight:bold}
+.track{padding:22px 0 20px}.track-top{gap:20px;flex-wrap:wrap;margin-bottom:15px}
+.track h1{letter-spacing:-.8px;font-size:26px;font-weight:670}.track h1 .faint{font-size:18px;font-weight:500;color:var(--weak);letter-spacing:-.2px}
+.numbers{gap:21px;flex-wrap:wrap;color:var(--weak);font-size:14px}.numbers b{font-size:18px;font-family:var(--mono);color:var(--ink)}
+.timeline{gap:3px;height:19px}.timeline button{flex:1 1 2px;min-width:0;border:0;background:#b4c6c4;border-radius:2px;padding:0;height:10px;transition:height .15s}
+.timeline button:hover,.timeline .active{height:18px}.timeline .risk{background:#ed7753}.timeline .pending{background:#ddab54}
+.timeline button.marked{background:#12816f}.timeline .active{box-shadow:0 0 0 2px var(--paper),0 0 0 4px var(--ink)}
+.axis{color:var(--weak);font:12px/1 var(--mono);margin-top:9px}.axis .legend{font-family:var(--sans)}
+.layout{display:grid;grid-template-columns:minmax(275px,30%) minmax(0,1fr);gap:19px;align-items:stretch}
+.panel{border:1px solid var(--line);background:white;border-radius:16px;box-shadow:0 2px 3px #253c3004;overflow:hidden}
+.side{display:flex;flex-direction:column;min-height:550px;max-height:clamp(560px,calc(100vh - 285px),970px)}
+.side-top{padding:16px;border-bottom:1px solid var(--line)}
+.side-head{gap:8px;margin-bottom:11px}.side-head strong{font-size:17px;letter-spacing:-.35px}
+select{min-width:0;padding:5px;border:0;background:#f1f4f2;color:var(--weak);font-weight:600;font-size:13px;border-radius:7px;max-width:61%}
+#search{width:100%;border:1px solid var(--line);background:#fafbf9;border-radius:8px;padding:8px 11px;font-size:14px}#search::placeholder{color:#66797c}
+#list{overflow:auto;flex:1;scrollbar-width:thin;scrollbar-color:#bacac6 #fff}
+.card{display:block;width:100%;text-align:left;border:none;border-radius:0;border-bottom:1px solid #e7ece9;padding:14px 17px;color:var(--ink)}
+.card.active{background:#edf6f2;box-shadow:inset 4px 0 var(--teal)}.card .preview{margin-top:5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block;font-size:14px;font-weight:550}
+.when{font:13px var(--mono);color:var(--weak)}.pill{font-size:11.5px;font-weight:680;background:#eaf0ef;color:#426062;line-height:1.35;border-radius:5px;padding:4px 8px;white-space:nowrap}.red{color:var(--accent);background:var(--apricot)}.gold{color:#88530c;background:#fff1d1}.green{color:var(--teal);background:var(--tint)}
+.note,.muted{color:var(--weak);font-size:13px}.note{padding:21px}.tags{gap:7px;flex-wrap:wrap}
+.focus{display:flex;flex-direction:column;min-width:0}.focus-top{padding:20px 26px;border-bottom:1px solid #e7ece9;gap:14px;flex-wrap:wrap}.focus-meta{gap:14px;flex-wrap:wrap}
+.seq{font-size:12px;padding:5px 9px;background:#eff3f1;border-radius:5px}.at{letter-spacing:-.2px;font-size:15px;font-weight:550}
+.nudge{font-size:18px;width:36px;height:34px;padding:0;font-family:var(--mono)}
+.center{padding:clamp(20px,2vw,33px);flex:1}.center .tags{margin-bottom:17px}.center .pill{font-size:13px;padding:5px 11px}
+.language{display:grid;grid-template-columns:45px minmax(0,1fr);gap:13px;padding:17px 0}
+.language+.language{border-top:1px solid #e5ebe8}
+.language .lang{font:600 13px var(--mono);color:var(--teal);letter-spacing:.5px;padding-top:7px}
+.quote{font-size:clamp(22px,2vw,32px);font-weight:590;letter-spacing:-.55px;line-height:1.38;overflow-wrap:anywhere}
+.quote[lang=zh]{font-weight:600;letter-spacing:.2px}.origin{margin-top:7px;color:var(--weak);font-size:12px;overflow-wrap:anywhere}
+.issue{margin-top:14px;border-radius:11px;background:#f1f5f3;align-items:flex-start;padding:15px 18px;gap:12px}.issue.warn{background:#fff2ea;color:#7b3421}
+.issue h3{letter-spacing:-.1px;font-weight:660;font-size:16px}.issue p{font-size:14px;margin-top:4px}.issue svg{flex-shrink:0;margin-top:1px}
+.fact{margin:12px 0 0;display:flex;gap:14px;flex-wrap:wrap}.fact code{font:13px/1.5 var(--mono);border-radius:5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.footer{padding:16px 26px;border-top:1px solid var(--line);gap:12px;background:#fafbf9;flex-wrap:wrap}.footer button{font-size:13px}.footnote{padding:19px 0 27px;display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;color:var(--weak);font-size:13px}
+.small{font-size:13px}.ghost{background:transparent;border:0;text-decoration:underline;padding:0;color:var(--teal);font-weight:600}
+#trace{padding:26px 0}.lead{font-size:clamp(25px,2.2vw,35px);letter-spacing:-1px;line-height:1.21;margin:6px 0 9px;font-weight:690}
+.kicker{color:var(--teal)}.trace-summary{max-width:850px;color:var(--weak);font-size:16px;line-height:1.48}
+.proof-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:22px 0 17px}.trace-panel{padding:23px 24px;min-width:0}
+.trace-panel h3{font-size:18px;letter-spacing:-.25px;margin:0 0 14px}.trace-panel p{color:var(--weak);margin:10px 0 0}.trace-panel .quote{font-size:clamp(20px,1.7vw,26px)}
+.dark{background:#142f37;color:white;border-color:#142f37}.dark p,.dark .muted,.dark .origin{color:#c1d7d6}
+.dark .lang,.dark .eyebrow,.dark .good{color:#91edcf}.dark .language+.language{border-color:#38555c}
+.big{font-size:clamp(27px,3vw,47px);display:block;line-height:1.2;margin:12px 0;letter-spacing:-1.25px;font-weight:680}
+.factrow{display:flex;gap:16px;justify-content:space-between;align-items:center;border-top:1px solid #e2e9e5;padding:11px 0;font-size:14px}.factrow:first-of-type{border:0}.dark .factrow{border-color:#38555c}
+.factrow .value{font:14px/1.45 var(--mono);text-align:right;overflow-wrap:anywhere;max-width:68%}
+pre{font:14px/1.7 var(--mono);background:#edf3f0;overflow-wrap:anywhere;white-space:pre-wrap;padding:15px 16px;border-radius:11px;margin:11px 0}
+.dark pre{background:#0d242a;color:#b5f4de}
+.proof-tail{padding:17px 22px;border:1px solid #cbdad4;border-radius:12px;gap:12px;flex-wrap:wrap;background:#eaf1ec}
+.proof-tail p{max-width:min(80%,930px)}
+dialog{width:min(630px,94%);border:1px solid var(--line);border-radius:18px;color:inherit;padding:26px}dialog::backdrop{background:#112f3680}dialog h2{font-size:22px;margin-bottom:12px}dialog p{font-size:14px;color:var(--weak);margin-bottom:15px}textarea{width:100%;height:180px;resize:vertical;font:14px/1.6 var(--mono);border:1px solid var(--line);border-radius:10px;padding:10px;margin-bottom:14px}
+@media(max-width:980px){.subbrand{display:none}.layout{grid-template-columns:minmax(260px,32%) minmax(0,1fr)}.focus-top,.footer{padding:15px 18px}.trace-panel{padding:18px}.stage-nav button{padding:8px}.track{padding-top:16px}.numbers{gap:15px}}
+@media(max-width:740px){.wrap{width:94%}.head{min-height:60px;gap:8px}.brand{font-size:20px;gap:7px}.online,.mini.hide{display:none}.brand svg{width:26px}.head button{font-size:12px;padding:8px 9px}.layout,.proof-grid{grid-template-columns:1fr;gap:12px}.focus{grid-row:1}.side{max-height:400px;min-height:265px}.track h1{font-size:23px}.numbers{gap:14px;font-size:13px}.numbers b{font-size:15px}.track-top{gap:7px}.focus-top{gap:10px}.focus-meta{gap:8px}.at{font-size:13px}.seq{font-size:11px}.center{padding:16px}.language{padding:13px 0;gap:7px;grid-template-columns:33px 1fr}.stage-nav{margin-top:13px;gap:2px;padding:4px;flex-wrap:nowrap}.stage-nav button{font-size:12px;gap:0;padding:9px 3px}.stage-nav button span{display:none}.timeline{gap:2px}.footer{padding:15px}.footer button{padding:9px 10px}.proof-tail p{max-width:100%}.trace-summary{font-size:14px}.trace-panel{padding:18px}.proof-grid{margin-top:17px}.axis .legend{font-size:11px}.side-top{padding:13px}.footnote{gap:6px}.quote{font-size:22px}.nudge{width:30px;height:31px}}
+@media(max-width:420px){.at{font-size:12px}.focus-top{padding:14px 12px}.seq{display:none}.stage-nav button{font-size:11px}.cluster{gap:5px}.brand{letter-spacing:-.8px}.issue{padding:13px}.issue svg{display:none}}
+@media(min-width:741px) and (max-height:815px){
+  .head{min-height:58px}.brand{font-size:22px}.brand svg{width:30px}
+  .stage-nav{margin-top:12px;padding:4px}.stage-nav button{padding:6px 11px}
+  .track{padding:11px 0 14px}.track-top{margin-bottom:7px}.track h1{font-size:23px}
+  .numbers b{font-size:16px}.axis{margin-top:7px}
+  .side{min-height:462px;max-height:max(462px,calc(100vh - 233px))}
+  .side-top{padding:11px 15px}.side-head{margin-bottom:8px}.card{padding:11px 15px}
+  .focus-top{padding:12px 21px}.footer{padding:10px 20px}
+  .center{padding:18px 23px}.center .tags{margin-bottom:8px}.language{padding:13px 0}
+  .issue{margin-top:8px;padding:13px 17px}
+  .quote{font-size:clamp(22px,1.95vw,28px)}.footnote{padding:10px 0 15px}
+  #trace{padding:17px 0 9px}.lead{font-size:27px;margin:4px 0 6px}
+  .trace-summary{font-size:15px}.trace-panel{padding:20px 22px}
+  .proof-grid{margin:15px 0}.proof-tail{padding:12px 20px}
+  .factrow{padding:9px 0}.trace-panel h3{margin-bottom:10px}.trace-panel pre{padding:12px 14px}
+}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style></head>
+<body>
+<header><div class="wrap head">
+  <div class="brand"><svg width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true"><rect width="36" height="36" rx="10" fill="#132d35"/><path d="M8 11H24M8 17H17" stroke="#90edcc" stroke-width="3" stroke-linecap="round"/><path d="M25 24L29 28" stroke="white" stroke-width="3" stroke-linecap="round"/><circle cx="21" cy="20" r="6" stroke="white" stroke-width="2.6"/></svg>Cueglass<span class="subbrand" id="subbrand"></span></div>
+  <div class="cluster"><span class="online" id="offline"></span><button id="locale">中文</button><button id="share" class="primary"></button></div>
+</div></header>
+<main class="wrap">
+  <nav class="stage-nav" id="stages" aria-label="Run evidence" hidden></nav>
+  <section id="review">
+    <div class="track">
+      <div class="spread track-top"><h1 id="title"></h1><div class="numbers" id="stats"></div></div>
+      <div class="timeline" id="timeline"></div><div class="axis" id="axis"></div>
+    </div>
+    <div class="layout">
+      <aside class="panel side">
+        <div class="side-top"><div class="side-head"><strong id="queueHead"></strong><select id="filter" aria-label="Filter"></select></div>
+        <input type="search" id="search" autocomplete="off" maxlength="140" aria-label="Find subtitles"></div>
+        <div id="list"></div>
+      </aside>
+      <article class="panel focus">
+        <div class="spread focus-top"><div id="meta" class="focus-meta"></div><div class="cluster"><button id="prev" class="nudge">←</button><button id="next" class="nudge">→</button></div></div>
+        <div id="center" class="center" aria-live="polite"></div>
+        <div class="spread footer"><p class="muted" id="status"></p>
+          <div class="cluster"><button id="keep"></button><button id="edit"></button><button id="advance" class="primary"></button></div>
+        </div>
+      </article>
+    </div>
+  </section>
+  <section id="trace" hidden></section>
+  <div class="footnote"><span id="warning"></span><span class="mono" id="runtime"></span></div>
+</main>
+<dialog id="dialog"><h2 id="modalTitle"></h2><p id="modalText"></p><textarea readonly id="decisions" aria-label="Editor notes"></textarea><div class="spread"><button id="close"></button><button id="copy" class="primary"></button></div></dialog>
+<noscript>Enable local JavaScript for the interactive report, or open review.csv. 可直接打开 review.csv 核对。</noscript>
+<script id="payload" type="application/json">{"version":1,"source":{"source":"6c1735adc27e0f07ec936a182476561d358e63a009946f11dfea742c8e6c9ae3","target":"818f93ed916ae88310e8f4ec21ddd4497ad373135628912b13068e19457d463f"},"counts":{"intervals":24,"paired":24,"sourceCues":24,"targetCues":24,"queued":11,"opposite":8,"state":0,"quantity":0,"unpaired":0,"unclear":3,"invalid":0,"timing":0,"too_long":0},"rows":[{"id":1,"begin":1000,"end":4000,"startTime":"00:00:01.000","endTime":"00:00:04.000","en":"Lock the tripod head.","zh":"锁紧云台。","source":[{"pos":1,"number":"1","start":1000,"end":4000,"raw":"Lock the tripod head.","text":"Lock the tripod head."}],"target":[{"pos":1,"number":"1","start":1000,"end":4000,"raw":"锁紧云台。","text":"锁紧云台。"}],"checkTiming":false,"actionEn":"Lock the tripod head.","actionZh":"锁紧云台。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":6764},{"id":2,"begin":5000,"end":8000,"startTime":"00:00:05.000","endTime":"00:00:08.000","en":"Never format the card here.","zh":"在这里格式化存储卡。","source":[{"pos":2,"number":"2","start":5000,"end":8000,"raw":"Never format the card here.","text":"Never format the card here."}],"target":[{"pos":2,"number":"2","start":5000,"end":8000,"raw":"在这里格式化存储卡。","text":"在这里格式化存储卡。"}],"checkTiming":false,"actionEn":"Never format the card here.","actionZh":"在这里格式化存储卡。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":true,"stateWords":null,"ms":1471},{"id":3,"begin":9000,"end":12000,"startTime":"00:00:09.000","endTime":"00:00:12.000","en":"Keep the backlight off.","zh":"保持背光关闭。","source":[{"pos":3,"number":"3","start":9000,"end":12000,"raw":"Keep the backlight off.","text":"Keep the backlight off."}],"target":[{"pos":3,"number":"3","start":9000,"end":12000,"raw":"保持背光关闭。","text":"保持背光关闭。"}],"checkTiming":false,"actionEn":"Keep the backlight off.","actionZh":"保持背光关闭。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1327},{"id":4,"begin":13000,"end":16000,"startTime":"00:00:13.000","endTime":"00:00:16.000","en":"Remove the lens cap.","zh":"把镜头盖盖上。","source":[{"pos":4,"number":"4","start":13000,"end":16000,"raw":"Remove the lens cap.","text":"Remove the lens cap."}],"target":[{"pos":4,"number":"4","start":13000,"end":16000,"raw":"把镜头盖盖上。","text":"把镜头盖盖上。"}],"checkTiming":false,"actionEn":"Remove the lens cap.","actionZh":"把镜头盖盖上。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1541},{"id":5,"begin":17000,"end":20000,"startTime":"00:00:17.000","endTime":"00:00:20.000","en":"Switch to manual focus.","zh":"改成那种模式。","source":[{"pos":5,"number":"5","start":17000,"end":20000,"raw":"Switch to manual focus.","text":"Switch to manual focus."}],"target":[{"pos":5,"number":"5","start":17000,"end":20000,"raw":"改成那种模式。","text":"改成那种模式。"}],"checkTiming":false,"actionEn":"Switch to manual focus.","actionZh":"改成那种模式。","relation":"unclear","flags":["unclear"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1260},{"id":6,"begin":21000,"end":24000,"startTime":"00:00:21.000","endTime":"00:00:24.000","en":"There is no need to use a flash.","zh":"闪光灯可以不用。","source":[{"pos":6,"number":"6","start":21000,"end":24000,"raw":"There is no need to use a flash.","text":"There is no need to use a flash."}],"target":[{"pos":6,"number":"6","start":21000,"end":24000,"raw":"闪光灯可以不用。","text":"闪光灯可以不用。"}],"checkTiming":false,"actionEn":"There is no need to use a flash.","actionZh":"闪光灯可以不用。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1237},{"id":7,"begin":25000,"end":28000,"startTime":"00:00:25.000","endTime":"00:00:28.000","en":"Turn down the key light.","zh":"把主灯调亮。","source":[{"pos":7,"number":"7","start":25000,"end":28000,"raw":"Turn down the key light.","text":"Turn down the key light."}],"target":[{"pos":7,"number":"7","start":25000,"end":28000,"raw":"把主灯调亮。","text":"把主灯调亮。"}],"checkTiming":false,"actionEn":"Turn down the key light.","actionZh":"把主灯调亮。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1296},{"id":8,"begin":29000,"end":32000,"startTime":"00:00:29.000","endTime":"00:00:32.000","en":"Do not move the camera.","zh":"保持相机静止。","source":[{"pos":8,"number":"8","start":29000,"end":32000,"raw":"Do not move the camera.","text":"Do not move the camera."}],"target":[{"pos":8,"number":"8","start":29000,"end":32000,"raw":"保持相机静止。","text":"保持相机静止。"}],"checkTiming":false,"actionEn":"Do not move the camera.","actionZh":"保持相机静止。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":true,"stateWords":null,"ms":1101},{"id":9,"begin":33000,"end":36000,"startTime":"00:00:33.000","endTime":"00:00:36.000","en":"Enable the grid.","zh":"打开网格线。","source":[{"pos":9,"number":"9","start":33000,"end":36000,"raw":"Enable the grid.","text":"Enable the grid."}],"target":[{"pos":9,"number":"9","start":33000,"end":36000,"raw":"打开网格线。","text":"打开网格线。"}],"checkTiming":false,"actionEn":"Enable the grid.","actionZh":"打开网格线。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1100},{"id":10,"begin":37000,"end":40000,"startTime":"00:00:37.000","endTime":"00:00:40.000","en":"Leave the side door closed.","zh":"把侧门打开。","source":[{"pos":10,"number":"10","start":37000,"end":40000,"raw":"Leave the side door closed.","text":"Leave the side door closed."}],"target":[{"pos":10,"number":"10","start":37000,"end":40000,"raw":"把侧门打开。","text":"把侧门打开。"}],"checkTiming":false,"actionEn":"Leave the side door closed.","actionZh":"把侧门打开。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1356},{"id":11,"begin":41000,"end":44000,"startTime":"00:00:41.000","endTime":"00:00:44.000","en":"Check the second battery.","zh":"检查一下。","source":[{"pos":11,"number":"11","start":41000,"end":44000,"raw":"Check the second battery.","text":"Check the second battery."}],"target":[{"pos":11,"number":"11","start":41000,"end":44000,"raw":"检查一下。","text":"检查一下。"}],"checkTiming":false,"actionEn":"Check the second battery.","actionZh":"检查一下。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1088},{"id":12,"begin":45000,"end":48000,"startTime":"00:00:45.000","endTime":"00:00:48.000","en":"Start recording after the clap.","zh":"打板后再开始录像。","source":[{"pos":12,"number":"12","start":45000,"end":48000,"raw":"Start recording after the clap.","text":"Start recording after the clap."}],"target":[{"pos":12,"number":"12","start":45000,"end":48000,"raw":"打板后再开始录像。","text":"打板后再开始录像。"}],"checkTiming":false,"actionEn":"Start recording after the clap.","actionZh":"打板后再开始录像。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1226},{"id":13,"begin":49000,"end":52000,"startTime":"00:00:49.000","endTime":"00:00:52.000","en":"Do not disconnect the microphone.","zh":"拔掉麦克风。","source":[{"pos":13,"number":"13","start":49000,"end":52000,"raw":"Do not disconnect the microphone.","text":"Do not disconnect the microphone."}],"target":[{"pos":13,"number":"13","start":49000,"end":52000,"raw":"拔掉麦克风。","text":"拔掉麦克风。"}],"checkTiming":false,"actionEn":"Do not disconnect the microphone.","actionZh":"拔掉麦克风。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":true,"stateWords":null,"ms":1278},{"id":14,"begin":53000,"end":56000,"startTime":"00:00:53.000","endTime":"00:00:56.000","en":"You can skip the white balance step.","zh":"白平衡这一步可以跳过。","source":[{"pos":14,"number":"14","start":53000,"end":56000,"raw":"You can skip the white balance step.","text":"You can skip the white balance step."}],"target":[{"pos":14,"number":"14","start":53000,"end":56000,"raw":"白平衡这一步可以跳过。","text":"白平衡这一步可以跳过。"}],"checkTiming":false,"actionEn":"You can skip the white balance step.","actionZh":"白平衡这一步可以跳过。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1302},{"id":15,"begin":57000,"end":60000,"startTime":"00:00:57.000","endTime":"00:01:00.000","en":"Do not tilt the camera down.","zh":"不要向下倾斜相机。","source":[{"pos":15,"number":"15","start":57000,"end":60000,"raw":"Do not tilt the camera down.","text":"Do not tilt the camera down."}],"target":[{"pos":15,"number":"15","start":57000,"end":60000,"raw":"不要向下倾斜相机。","text":"不要向下倾斜相机。"}],"checkTiming":false,"actionEn":"Do not tilt the camera down.","actionZh":"不要向下倾斜相机。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1385},{"id":16,"begin":61000,"end":64000,"startTime":"00:01:01.000","endTime":"00:01:04.000","en":"Cover the viewfinder.","zh":"处理一下取景器。","source":[{"pos":16,"number":"16","start":61000,"end":64000,"raw":"Cover the viewfinder.","text":"Cover the viewfinder."}],"target":[{"pos":16,"number":"16","start":61000,"end":64000,"raw":"处理一下取景器。","text":"处理一下取景器。"}],"checkTiming":false,"actionEn":"Cover the viewfinder.","actionZh":"处理一下取景器。","relation":"unclear","flags":["unclear"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1446},{"id":17,"begin":65000,"end":68000,"startTime":"00:01:05.000","endTime":"00:01:08.000","en":"Keep the cable plugged in.","zh":"让线缆保持连接。","source":[{"pos":17,"number":"17","start":65000,"end":68000,"raw":"Keep the cable plugged in.","text":"Keep the cable plugged in."}],"target":[{"pos":17,"number":"17","start":65000,"end":68000,"raw":"让线缆保持连接。","text":"让线缆保持连接。"}],"checkTiming":false,"actionEn":"Keep the cable plugged in.","actionZh":"让线缆保持连接。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1744},{"id":18,"begin":69000,"end":72000,"startTime":"00:01:09.000","endTime":"00:01:12.000","en":"Disable face tracking.","zh":"启用人脸跟踪。","source":[{"pos":18,"number":"18","start":69000,"end":72000,"raw":"Disable face tracking.","text":"Disable face tracking."}],"target":[{"pos":18,"number":"18","start":69000,"end":72000,"raw":"启用人脸跟踪。","text":"启用人脸跟踪。"}],"checkTiming":false,"actionEn":"Disable face tracking.","actionZh":"启用人脸跟踪。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1427},{"id":19,"begin":73000,"end":76000,"startTime":"00:01:13.000","endTime":"00:01:16.000","en":"Wait for 2 minutes.","zh":"等待 120 秒。","source":[{"pos":19,"number":"19","start":73000,"end":76000,"raw":"Wait for 2 minutes.","text":"Wait for 2 minutes."}],"target":[{"pos":19,"number":"19","start":73000,"end":76000,"raw":"等待 120 秒。","text":"等待 120 秒。"}],"checkTiming":false,"actionEn":"Wait for X.","actionZh":"等待 X。","relation":"same","flags":[],"enValues":[{"token":"2 minutes","value":"120000","unit":"ms"}],"zhValues":[{"token":"120 秒","value":"120000","unit":"ms"}],"baseline":false,"stateWords":null,"ms":1342},{"id":20,"begin":77000,"end":80000,"startTime":"00:01:17.000","endTime":"00:01:20.000","en":"Set the interval to 250 ms.","zh":"把间隔设成 0.25 秒。","source":[{"pos":20,"number":"20","start":77000,"end":80000,"raw":"Set the interval to 250 ms.","text":"Set the interval to 250 ms."}],"target":[{"pos":20,"number":"20","start":77000,"end":80000,"raw":"把间隔设成 0.25 秒。","text":"把间隔设成 0.25 秒。"}],"checkTiming":false,"actionEn":"Set the interval to X.","actionZh":"把间隔设成 X。","relation":"same","flags":[],"enValues":[{"token":"250 ms","value":"250","unit":"ms"}],"zhValues":[{"token":"0.25 秒","value":"250","unit":"ms"}],"baseline":false,"stateWords":null,"ms":1272},{"id":21,"begin":81000,"end":84000,"startTime":"00:01:21.000","endTime":"00:01:24.000","en":"Leave the recording light on.","zh":"关掉录制指示灯。","source":[{"pos":21,"number":"21","start":81000,"end":84000,"raw":"Leave the recording light on.","text":"Leave the recording light on."}],"target":[{"pos":21,"number":"21","start":81000,"end":84000,"raw":"关掉录制指示灯。","text":"关掉录制指示灯。"}],"checkTiming":false,"actionEn":"Leave the recording light on.","actionZh":"关掉录制指示灯。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1148},{"id":22,"begin":85000,"end":88000,"startTime":"00:01:25.000","endTime":"00:01:28.000","en":"Pan slowly to the left.","zh":"慢慢转动。","source":[{"pos":22,"number":"22","start":85000,"end":88000,"raw":"Pan slowly to the left.","text":"Pan slowly to the left."}],"target":[{"pos":22,"number":"22","start":85000,"end":88000,"raw":"慢慢转动。","text":"慢慢转动。"}],"checkTiming":false,"actionEn":"Pan slowly to the left.","actionZh":"慢慢转动。","relation":"unclear","flags":["unclear"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1134},{"id":23,"begin":89000,"end":92000,"startTime":"00:01:29.000","endTime":"00:01:32.000","en":"No need to remove the battery.","zh":"可以让电池留在里面。","source":[{"pos":23,"number":"23","start":89000,"end":92000,"raw":"No need to remove the battery.","text":"No need to remove the battery."}],"target":[{"pos":23,"number":"23","start":89000,"end":92000,"raw":"可以让电池留在里面。","text":"可以让电池留在里面。"}],"checkTiming":false,"actionEn":"No need to remove the battery.","actionZh":"可以让电池留在里面。","relation":"same","flags":[],"enValues":[],"zhValues":[],"baseline":true,"stateWords":null,"ms":1212},{"id":24,"begin":93000,"end":96000,"startTime":"00:01:33.000","endTime":"00:01:36.000","en":"Stop recording now.","zh":"现在开始录制。","source":[{"pos":24,"number":"24","start":93000,"end":96000,"raw":"Stop recording now.","text":"Stop recording now."}],"target":[{"pos":24,"number":"24","start":93000,"end":96000,"raw":"现在开始录制。","text":"现在开始录制。"}],"checkTiming":false,"actionEn":"Stop recording now.","actionZh":"现在开始录制。","relation":"opposite","flags":["opposite"],"enValues":[],"zhValues":[],"baseline":false,"stateWords":null,"ms":1155}],"model":{"repo":"XHToken/Spark-X2.6-1.7B-GGUF","revision":"547ea7e236a6021ff027eab8e393f1bc38b6de81","file":"Spark-X2.6-1.7B-Q8_0.gguf","license":"Apache-2.0","size_bytes":1820113440,"sha256":"8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4"},"runtime":{"context":4096,"threads":4,"seed":42,"parallel":1,"flash":"on","cacheMiB":256,"device":"none","requestedLayers":0,"offload":null,"build":"13368","temperature":0,"topK":1,"topP":1,"reasoning":"off","offline":true,"initializationMs":7497},"policyDigest":"4728c751d261da989e8a8ee37d7fda12c705a94b0a3191cb2f2d56c8ed578459","harness":"241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6"}</script>
+<script id="proof" type="application/json">null</script>
+<script>
+'use strict'
+const $=id=>document.getElementById(id)
+const data=JSON.parse($("payload").textContent), proof=JSON.parse($("proof").textContent)
+const rows=data.rows, c=data.counts, marks=new Map()
+const first=rows.find(r=>r.flags.length)||rows[0]
+let zh=false, active=first, filter=c.queued?"review":"all", current="review", query=""
+const bilingual=(a,b)=>zh?b:a
+const pair=(a,b)=>[a,b], t=key=>words[key]?.[+zh]||key
+const words={
+  subbrand:pair("Subtitle review","中英字幕复核"),offline:pair("Local only","仅在本机"),share:pair("Review notes","复核记录"),
+  queueHead:pair("Intervals","时间段"),search:pair("Find words or timecodes","搜索原文、译文或时间码"),
+  keep:pair("Keep","保留"),edit:pair("Needs edit","需修改"),advance:pair("Next open →","下一条 →"),
+  prev:pair("Previous interval","上一段"),next:pair("Next interval","下一段"),pending:pair("Awaiting your decision","待你判断"),
+  warning:pair("Flags are prompts for a human check. The two original tracks stay unchanged.","提示仅供人工复核，两份原始字幕均保持不变。"),
+  all:pair("All","全部"),review:pair("Review","复核"),unmarked:pair("Open flags","待复核"),marked:pair("Decided","已判断"),
+  opposite:pair("Opposite action","动作反转"),state:pair("State check","状态复核"),unpaired:pair("Missing side","单边缺失"),
+  quantity:pair("Value or unit","数值或单位"),unclear:pair("Unclear","语义不清"),invalid:pair("Invalid reply","输出无效"),
+  same:pair("No flag","未提示"),timing:pair("Timing","对齐存疑"),too_long:pair("Long input","过长"),
+  source:pair("Input","原文"),spark:pair("Local Spark","本地推理"),harness:pair("Harness","执行"),verify:pair("Verify","验收"),
+  modalTitle:pair("Editor notes","编辑复核记录"),modalText:pair("These decisions live in this tab until it closes. Copy the list before leaving. No subtitles are modified.","判断仅保存在当前页面中。关闭前可复制记录，两份字幕不会被改写。"),
+  close:pair("Close","关闭"),copy:pair("Copy notes","复制记录"),copied:pair("Copied","已复制"),noresults:pair("No intervals match. Change the filter or search text.","未找到片段，请修改筛选条件或关键词。")
+}
+const help={
+ opposite:pair("Would these instructions produce opposite results? Check the verb and any negation before publishing.","两句操作是否产生相反的结果？发布前请对照动词和否定词。"),
+ state:pair("Spark judged the actions consistent. A separate wording check found a possible change of state. Compare the words below.","模型判断动作一致。独立检查发现了可能相反的状态词，请核对下方词语。"),
+ quantity:pair("The measured values differ after unit conversion. Check the numbers and the units against the original.","统一单位后量值仍不一致，请对照原文核对数字和单位。"),
+ unpaired:pair("No partner overlaps enough in time. Inspect the adjacent cues before treating this as an omission.","另一条字幕轨没有时间重叠足够的片段。请先检查相邻时间段，再判断是否漏译。"),
+ unclear:pair("The action or object is unclear. Check the previous line and the video before deciding.","动作或对象不明确，请结合上一句和画面判断。"),
+ same:pair("No mismatch detected by these checks. Confirm the meaning in context before relying on it.","现有检查未提示差异。使用前仍需结合上下文确认含义。"),
+ invalid:pair("The local reply could not be validated. Review this interval manually.","本地模型输出未能通过校验，请人工复核。"),
+ timing:pair("The timing overlap is ambiguous. Split or realign the cues before deciding.","时间重叠关系复杂，请拆分或重新对齐后检查。"),
+ too_long:pair("This pair exceeds the local model input limit. Review the full text manually.","此段超过模型输入上限，请人工核对完整内容。")
+}
+function el(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=String(text);return n}
+function button(text,cls,click){const n=el("button",cls,text);n.onclick=click;return n}
+const fmt=(n,size=2)=>String(n).padStart(size,"0")
+const clock=ms=>[Math.floor(ms/3600000),Math.floor(ms/60000)%60,Math.floor(ms/1000)%60].map(x=>fmt(x)).join(":")
+const interval=r=>r.startTime+" → "+r.endTime
+const position=r=>"#"+fmt(r.id)
+const severity=r=>r.flags.some(f=>["opposite","quantity","unpaired"].includes(f))?"risk":r.flags.length?"pending":""
+const tone=k=>["opposite","quantity","unpaired"].includes(k)?"red":k==="same"?"":"gold"
+function badge(k){return el("span","pill "+tone(k),t(k))}
+function filtered(){
+  const q=query.trim().toLowerCase()
+  return rows.filter(r=>{
+    const include=filter==="all"||filter==="review"&&r.flags.length||filter==="unmarked"&&r.flags.length&&!marks.has(r.id)||filter==="marked"&&marks.has(r.id)||r.flags.includes(filter)
+    return include&&(!q||[r.en,r.zh,r.startTime,r.endTime,position(r)].join(" ").toLowerCase().includes(q))
+  })
+}
+function choose(r,scroll=true){
+  if(!r)return
+  active=r
+  if(!filtered().includes(r)){query=$("search").value="";filter="all";$("filter").value=filter}
+  draw()
+  const list=$("list"), selected=list.querySelector(".active")
+  if(selected&&scroll){
+    const a=selected.getBoundingClientRect(),b=list.getBoundingClientRect()
+    if(a.bottom>b.bottom||a.top<b.top)list.scrollTop+=a.top-b.top-10
+  }
+}
+function changeFilter(){
+  const fs=filtered()
+  if(!fs.includes(active))active=fs[0]||null
+  $("list").scrollTop=0
+  draw()
+}
+function move(n){const fs=filtered(),i=fs.indexOf(active);choose(fs[i+n])}
+function nextOpen(){
+  const fs=filtered(),i=fs.indexOf(active)
+  const open=fs.slice(i+1).concat(fs.slice(0,i+1)).find(r=>!marks.has(r.id))
+  choose(open)
+}
+function mark(code){
+  if(!active)return
+  const id=active.id
+  if(marks.get(id)===code)marks.delete(id)
+  else marks.set(id,code)
+  if(!filtered().includes(active))changeFilter()
+  else draw()
+}
+function language(parent,r,en,showAction=false){
+  const block=el("div","language"),body=el("div")
+  const text=showAction?(en?r.actionEn:r.actionZh):(en?r.en:r.zh)
+  const cues=en?r.source:r.target
+  const quote=el("p","quote",text||bilingual("No overlapping cue","未找到重叠字幕"))
+  quote.lang=en?"en":"zh"
+  body.append(quote)
+  if(cues.length&&!showAction)body.append(el("div","origin mono",cues.map(x=>"#"+x.number+"   "+clock(x.start)+" → "+clock(x.end)).join("   +   ")))
+  block.append(el("span","lang",en?"EN":"ZH"),body);parent.append(block)
+}
+function draw(){
+  const f=filtered(), i=f.indexOf(active), todo=f.filter(r=>!marks.has(r.id))
+  $("title").replaceChildren(document.createTextNode(bilingual("Review queue","字幕复核")),el("span","faint","  /  EN → ZH"))
+  $("stats").replaceChildren()
+  for(const [n,label] of [[rows.length,bilingual("intervals","段")],[c.queued,bilingual("flagged","条提示")],[marks.size,bilingual("decided","条已判断")]]){
+    const item=el("span");item.append(el("b","",n),document.createTextNode(" "+label));$("stats").append(item)
+  }
+  $("timeline").replaceChildren()
+  const group=Math.max(1,Math.ceil(rows.length/Math.min(90,Math.max(20,Math.floor($("timeline").clientWidth/8)))))
+  for(let j=0;j<rows.length;j+=group){
+    const items=rows.slice(j,j+group),r=items.includes(active)?active:items.find(x=>x.flags.length&&!marks.has(x.id))||items[0]
+    const bar=button("",severity(r)+(r===active?" active":"")+(marks.has(r.id)?" marked":""),()=>choose(r))
+    bar.title=position(r)+"  "+r.startTime+"  "+t(r.flags[0]||"same")
+    bar.setAttribute("aria-label",bar.title);bar.setAttribute("aria-pressed",String(r===active))
+    $("timeline").append(bar)
+  }
+  $("axis").replaceChildren(el("span","",clock(rows[0].begin)),el("span","legend",bilingual("Interval order · select a bar to inspect","按字幕顺序排列 · 点击色块定位")),el("span","",clock(rows.reduce((m,r)=>Math.max(m,r.end),0))))
+  const list=$("list"),top=list.scrollTop
+  list.replaceChildren()
+  if(!f.length)list.append(el("p","note",t("noresults")))
+  for(const r of f){
+    const card=button("","card"+(r===active?" active":""),()=>choose(r))
+    card.setAttribute("aria-pressed",String(r===active))
+    const h=el("span","rowhead")
+    h.append(el("span","when",position(r)+"   "+clock(r.begin)),marks.has(r.id)?el("span","pill green","✓ "+t(marks.get(r.id))):badge(r.flags[0]||"same"))
+    card.append(h,el("span","preview",r.en||r.zh))
+    list.append(card)
+  }
+  list.scrollTop=top
+  $("prev").disabled=i<=0;$("next").disabled=i<0||i===f.length-1
+  $("advance").disabled=!todo.some(r=>r!==active)
+  for(const k of ["keep","edit"]){
+    $(k).disabled=!active;const checked=active&&marks.get(active.id)===k
+    $(k).setAttribute("aria-pressed",String(!!checked));$(k).classList.toggle("selected",!!checked)
+  }
+  const center=$("center");center.replaceChildren();$("meta").replaceChildren();$("status").textContent=""
+  if(!active){center.append(el("p","note",t("noresults")));return}
+  const r=active
+  $("meta").append(el("span","seq",position(r)+" / "+fmt(rows.length)),el("span","at",interval(r)))
+  const badges=el("div","tags")
+  for(const flag of r.flags.length?r.flags:["same"])badges.append(badge(flag))
+  if(r.ms!=null)badges.append(el("span","muted mono","Spark → "+r.relation+"  ·  "+r.ms+" ms"))
+  else badges.append(el("span","muted mono",bilingual("Model skipped","跳过推理")))
+  center.append(badges)
+  language(center,r,true);language(center,r,false)
+  for(const k of r.flags.length?r.flags:["same"]){
+    const issue=el("div","issue"+(k!=="same"?" warn":"")),body=el("div")
+    const title={same:bilingual("Read in context","结合上下文"),opposite:bilingual("Check the direction","核对动作方向"),state:bilingual("A second check disagrees","两种判断不一致"),quantity:bilingual("Compare the exact values","比对换算结果")}
+    body.append(el("h3","",title[k]||t(k)),el("p","",help[k][+zh]))
+    if(k==="state")body.append(el("p","mono",r.stateWords.join("  ↔  ")))
+    if(k==="quantity"){
+      const box=el("div","fact")
+      for(const [label,values] of [["EN",r.enValues],["ZH",r.zhValues]]){
+        box.append(el("code","",label+"  "+(values.map(v=>v.token+" → "+v.value+" "+v.unit).join(", ")||"—")))
+      }
+      body.append(box)
+    }
+    issue.append(body);center.append(issue)
+  }
+  $("status").textContent=marks.has(r.id)?"✓ "+t(marks.get(r.id)):t("pending")
+}
+const sequence=["source","spark","harness","review","verify"]
+function trace(){
+  const box=$("trace");box.replaceChildren()
+  if(!proof||current==="review")return
+  const r=active||first, a=proof.answers[r.id-1], rec=proof.receipts, [al,rv,ve]=rec.operations
+  const short=id=>id.slice(0,12)+"…"
+  const eng=bilingual
+  const text={
+    source:[eng("What does the viewer see?","观众看到了什么？"),eng("The two captions overlap in time. We keep both original lines, even when their SRT numbers differ.","按时间重叠关系对齐，保留原始字幕与序号。")],
+    spark:[eng("Compare the action locally","在本机判断动作方向"),eng("Only the text below goes to Spark through the Harness gateway. X stands in for measured values. The exact numbers follow a separate check.","官方网关仅将下方文字送给本机模型。量值用 X 占位，原数字单独校验。")],
+    harness:[eng("From a label to usable files","从模型标签到实际文件"),eng("SparkACEHarness routed the files, authorized each operation and recorded digests for the inputs and outputs.","SparkACEHarness 选择技能，逐项确认读写范围并记录文件摘要。")],
+    verify:[eng("Read the files back","重新读取交付文件"),eng("The verifier rebuilt the intervals from the original captions and checked them against all three outputs. This confirms file consistency. Meaning still needs review.","从两份原字幕重建时间段，再逐行比对三份结果。文件一致性已核对，语义仍需人工确认。")]
+  }
+  const stage=sequence.indexOf(current)
+  box.append(el("div","eyebrow kicker",fmt(stage+1)+" / 05   ·   "+position(r)+"   ·   "+interval(r)),
+    el("h2","lead",text[current][0]),el("p","trace-summary",text[current][1]))
+  const grid=el("div","proof-grid"),left=el("section","panel trace-panel"),right=el("section","panel trace-panel dark")
+  const h=(n,s)=>n.append(el("h3","",s)),p=(n,s)=>n.append(el("p","",s)),code=(n,s)=>n.append(el("pre","",s))
+  const big=(n,s)=>n.append(el("b","big good",s))
+  const fact=(parent,key,value)=>{const n=el("div","factrow");n.append(el("span","",key),el("span","value",value));parent.append(n)}
+
+  let footer=""
+  if(current==="source"){
+    h(left,eng("SRT excerpts","原始 SRT"))
+    for(const [name,cues] of [["source.srt",r.source],["target.srt",r.target]]){
+      left.append(el("p","mini",name))
+      const ms=t=>clock(t)+","+fmt(t%1000,3)
+      code(left,cues.map(v=>[v.number,ms(v.start)+" --> "+ms(v.end),v.raw].join("\n")).join("\n\n")||"—")
+    }
+    h(right,eng("Time alignment","时间对齐"))
+    big(right,c.sourceCues+" + "+c.targetCues+" → "+c.intervals)
+    p(right,eng("English cues + Chinese cues → review intervals","英语字幕 + 中文字幕 → 复核时间段"))
+    fact(right,eng("Paired","双语配对"),c.paired)
+    fact(right,eng("Missing side","单边缺失"),c.unpaired)
+    fact(right,eng("This interval","本段分组"),r.source.length+" EN  /  "+r.target.length+" ZH")
+    fact(right,"aligned.json",short(al.audit.outputs["aligned.json"]))
+    footer=eng("The model receives neither paths nor cue numbers. Orphans go straight to the editor.","不把路径和序号交给模型。单边缺失直接交给编辑处理。")
+  }else if(current==="spark"){
+    h(left,eng("Action comparison","动作比对"))
+    language(left,r,true,true);language(left,r,false,true)
+    p(left,eng("Input digest","输入摘要")+"  ·  "+short(a.actionHash))
+    h(right,"Spark-X2.6-1.7B  /  Q8_0")
+    big(right,a.relation)
+    code(right,a.response?JSON.stringify(a.response):eng("No usable reply","无有效回复"))
+    fact(right,eng("Local runtime","推理设备"),data.runtime?.device==="none"?"CPU":data.runtime?.device||"—")
+    fact(right,eng("Elapsed","本次耗时"),a.ms==null?"—":a.ms+" ms")
+    fact(right,eng("Tokens in / out","输入 / 输出"),a.tokens?a.tokens.prompt+" / "+a.tokens.output:"—")
+    fact(right,eng("HF revision","模型版本"),short(data.model.revision))
+    footer=eng("A short structured label keeps the model from writing a correction or choosing a file path.","模型只给出结构化标签，不决定写入路径，也不生成替换字幕。")
+  }else if(current==="harness"){
+    h(left,eng("Structured skill receipts","结构化操作回执"))
+    for(const item of [al,rv]){
+      const a=item.audit
+      left.append(el("p","mini",a.tool))
+      fact(left,eng("Read","读取"),Object.keys(a.inputs).join(", "))
+      fact(left,eng("Write","写入"),Object.keys(a.outputs).join(", "))
+    }
+    h(right,eng("Files delivered","文件已生成"))
+    big(right,rv.summary.queued+" / "+rv.summary.intervals)
+    p(right,eng("Intervals sent to review","进入人工复核的片段数"))
+    for(const [file,hash] of Object.entries(rv.audit.outputs))fact(right,file,short(hash))
+    fact(right,"SparkACEHarness",short(rec.harness.revision))
+    footer=position(r)+"  ·  "+(r.flags.map(t).join(" + ")||t("same"))+"  ·  "+eng("The local host checked the allowed file list at each step.","每一步由本机程序核对允许读写的文件。")
+  }else{
+    h(left,eng("File consistency checks","交付文件复读"))
+    big(left,ve.summary.valid?eng("Matched","核对一致"):eng("Mismatch","不一致"))
+    fact(left,eng("Input cues accounted for","原始字幕已覆盖"),ve.summary.cueCount+" / "+(c.sourceCues+c.targetCues))
+    fact(left,eng("CSV rows","CSV 记录"),ve.summary.csvRows+" / "+rows.length)
+    fact(left,eng("Embedded rows","网页嵌入记录"),ve.summary.embeddedRows+" / "+rows.length)
+    fact(left,eng("Original bytes","原文件"),rec.checks.originalBytes)
+    fact(left,eng("Harness CSV gate","官方 CSV 检查"),rec.checks.delivery)
+    h(right,position(r)+"  ·  review.csv  ↔  review.html")
+    language(right,r,true);language(right,r,false)
+    code(right,[r.startTime,r.flags.join(" + ")||"unflagged","Spark → "+r.relation].join("   "))
+    p(right,"review.html  ·  SHA-256  "+short(ve.summary.sha256["review.html"]))
+    footer=eng("The receipt records a past check. Re-run the verifier on the saved directory to check the current files.","这里展示运行时的核验结果。要检查当前文件，请在输出目录重新执行验收命令。")
+  }
+  grid.append(left,right)
+  const tail=el("div","spread proof-tail"),next=sequence[stage+1]||"review"
+  tail.append(el("p","",footer),button(t(next)+" →","primary",()=>navigate(next)))
+  box.append(grid,tail)
+}
+function navigate(name){
+  current=proof&&sequence.includes(name)?name:"review"
+  if(!active&&name!=="review"){filter="all";query=$("search").value="";$("filter").value=filter;active=first;draw()}
+  $("review").hidden=current!=="review"
+  $("trace").hidden=current==="review"
+  $("stages").hidden=!proof
+  $("stages").replaceChildren()
+  if(proof)sequence.forEach((k,i)=>{
+    const node=button(t(k),current===k?"selected":"",()=>navigate(k))
+    node.prepend(el("span","",fmt(i+1)));node.setAttribute("aria-pressed",String(k===current))
+    $("stages").append(node)
+  })
+  trace()
+}
+function init(){
+  document.documentElement.lang=zh?"zh-Hans":"en"
+  $("locale").textContent=zh?"English":"中文"
+  for(const id of ["subbrand","offline","queueHead","share","keep","edit","advance","warning","modalText","modalTitle","close","copy"])$(id).textContent=t(id)
+  for(const id of ["prev","next","search"])$(id).setAttribute("aria-label",t(id))
+  $("filter").setAttribute("aria-label",bilingual("Filter intervals","筛选片段"))
+  $("search").placeholder=t("search")
+  $("filter").replaceChildren()
+  for(const k of ["review","all","unmarked","marked","opposite","state","quantity","unpaired","unclear","timing","invalid","too_long"]){
+    if(c[k]===0)continue
+    const n=el("option","",t(k));n.value=k;$("filter").append(n)
+  }
+  $("filter").value=filter
+  $("runtime").textContent=data.runtime?"Spark-X2.6  1.7B  ·  Q8_0  /  "+(data.runtime.device==="none"?"CPU":data.runtime.device):bilingual("No model calls","无模型请求")
+  draw();navigate(current)
+}
+$("locale").onclick=()=>{zh=!zh;init()}
+$("search").oninput=e=>{query=e.target.value;changeFilter()}
+$("filter").onchange=e=>{filter=e.target.value;changeFilter()}
+$("prev").onclick=()=>move(-1);$("next").onclick=()=>move(1)
+$("keep").onclick=()=>mark("keep");$("edit").onclick=()=>mark("edit")
+$("advance").onclick=nextOpen
+$("share").onclick=()=>{
+  const notes=rows.filter(r=>marks.has(r.id)).map(r=>[position(r),interval(r),t(marks.get(r.id)),r.flags.map(t).join(" / ")].join("  ·  "))
+  $("decisions").value=["Cueglass  /  "+data.source.source.slice(0,12)+"  ·  "+marks.size+" / "+rows.length,...notes].join("\n")
+  $("copy").textContent=t("copy");$("dialog").showModal()
+}
+$("close").onclick=()=>$("dialog").close()
+$("copy").onclick=async()=>{
+  $("decisions").select()
+  try{await navigator.clipboard.writeText($("decisions").value);$("copy").textContent=t("copied")}
+  catch{$("copy").textContent=bilingual("Press Ctrl/Cmd+C","按 Ctrl/Cmd+C 复制")}
+}
+document.addEventListener("keydown",e=>{
+  if(current!=="review"||$("dialog").open||e.ctrlKey||e.altKey||e.metaKey||/INPUT|SELECT|TEXTAREA/.test(e.target.tagName))return
+  if(e.key==="ArrowLeft"||e.key==="ArrowRight"){e.preventDefault();move(e.key==="ArrowLeft"?-1:1)}
+})
+init()
+</script>
+</body></html>

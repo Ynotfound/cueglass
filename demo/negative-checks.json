@@ -1,0 +1,22 @@
+[
+  {
+    "variant": "empty",
+    "builtin": "rejected empty file",
+    "readback": "rejected incomplete table"
+  },
+  {
+    "variant": "header_only",
+    "builtin": "accepted",
+    "readback": "rejected incomplete table"
+  },
+  {
+    "variant": "last_interval_missing",
+    "builtin": "accepted",
+    "readback": "rejected incomplete table"
+  },
+  {
+    "variant": "intact",
+    "builtin": "accepted",
+    "readback": "accepted"
+  }
+]

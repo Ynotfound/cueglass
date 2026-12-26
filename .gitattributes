@@ -2,4 +2,4 @@
 *.png binary
 *.jpg binary
 *.gguf binary
-*.csv -text
+*.csv -text whitespace=cr-at-eol

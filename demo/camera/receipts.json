@@ -1,0 +1,227 @@
+{
+  "host": "cueglass",
+  "version": "1.0.0",
+  "harness": {
+    "revision": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+    "routed": [
+      "cueglass"
+    ],
+    "python": "Python 3.14.3",
+    "node": "v24.15.0"
+  },
+  "runtime": {
+    "context": 4096,
+    "threads": 4,
+    "seed": 42,
+    "parallel": 1,
+    "flash": "on",
+    "cacheMiB": 256,
+    "device": "none",
+    "requestedLayers": 0,
+    "offload": null,
+    "build": "13368",
+    "temperature": 0,
+    "topK": 1,
+    "topP": 1,
+    "reasoning": "off",
+    "offline": true,
+    "initializationMs": 7497
+  },
+  "elapsedMs": 63688,
+  "operations": [
+    {
+      "summary": {
+        "intervals": 24,
+        "paired": 24,
+        "sourceCues": 24,
+        "targetCues": 24
+      },
+      "audit": {
+        "operation": "align",
+        "tool": "op_cueglass_align",
+        "authorizations": [
+          {
+            "tool": "read",
+            "files": [
+              "source.srt"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "target.srt"
+            ]
+          },
+          {
+            "tool": "write",
+            "files": [
+              "aligned.json"
+            ]
+          }
+        ],
+        "inputs": {
+          "source.srt": "6c1735adc27e0f07ec936a182476561d358e63a009946f11dfea742c8e6c9ae3",
+          "target.srt": "818f93ed916ae88310e8f4ec21ddd4497ad373135628912b13068e19457d463f"
+        },
+        "outputs": {
+          "aligned.json": "db64fa04300284bbc9b154d13ecf6b394baa86d77a7be644f00c4dbf877a16e7"
+        },
+        "executor": {
+          "operations.json": "567cfcd72722e702bcbd87e30a941129cb82a1730b4a003c6d0e6c5a719c82c3",
+          "audit.py": "29d26ba291ea03488cfa0801c9af38c3134a34ffd7c3ad9b0474dfc80cad34d0",
+          "execute.py": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140",
+          "tabular.py": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+        }
+      }
+    },
+    {
+      "summary": {
+        "intervals": 24,
+        "queued": 11,
+        "opposites": 8,
+        "quantities": 0,
+        "unpaired": 0
+      },
+      "audit": {
+        "operation": "review",
+        "tool": "op_cueglass_review",
+        "authorizations": [
+          {
+            "tool": "read",
+            "files": [
+              "aligned.json"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "spark.json"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "view.html"
+            ]
+          },
+          {
+            "tool": "write",
+            "files": [
+              "review.csv",
+              "review.json",
+              "review.html"
+            ]
+          }
+        ],
+        "inputs": {
+          "aligned.json": "db64fa04300284bbc9b154d13ecf6b394baa86d77a7be644f00c4dbf877a16e7",
+          "spark.json": "10332bc67e760371faf1d7dcfa0046a336201e23be46e84361dfc07fb6e8c3dc",
+          "view.html": "8dbd2d03f9dc5aa753acfae3319c38e659ca3cd98ed0a6c5331dd2b31af421e1"
+        },
+        "outputs": {
+          "review.csv": "4f225e2102e50e194e783ce6801b9f82b420ed2f718dce6a8e7aa4e4512990bb",
+          "review.json": "993099009d4081c11677c5682f3e180067d67ed85bb81bfaf0d0110e577c10b5",
+          "review.html": "c8c0636adef8094148acf4ad11eeb6062a05e71fc7d3cf0713aa8cc66ea1a255"
+        },
+        "executor": {
+          "operations.json": "567cfcd72722e702bcbd87e30a941129cb82a1730b4a003c6d0e6c5a719c82c3",
+          "audit.py": "29d26ba291ea03488cfa0801c9af38c3134a34ffd7c3ad9b0474dfc80cad34d0",
+          "execute.py": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140",
+          "tabular.py": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+        }
+      }
+    },
+    {
+      "summary": {
+        "valid": true,
+        "csvRows": 24,
+        "embeddedRows": 24,
+        "cueCount": 48,
+        "sha256": {
+          "review.csv": "4f225e2102e50e194e783ce6801b9f82b420ed2f718dce6a8e7aa4e4512990bb",
+          "review.html": "c8c0636adef8094148acf4ad11eeb6062a05e71fc7d3cf0713aa8cc66ea1a255",
+          "review.json": "993099009d4081c11677c5682f3e180067d67ed85bb81bfaf0d0110e577c10b5"
+        }
+      },
+      "audit": {
+        "operation": "verify",
+        "tool": "op_cueglass_verify",
+        "authorizations": [
+          {
+            "tool": "read",
+            "files": [
+              "source.srt"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "target.srt"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "aligned.json"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "spark.json"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "view.html"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "review.csv"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "review.json"
+            ]
+          },
+          {
+            "tool": "read",
+            "files": [
+              "review.html"
+            ]
+          },
+          {
+            "tool": "write",
+            "files": []
+          }
+        ],
+        "inputs": {
+          "source.srt": "6c1735adc27e0f07ec936a182476561d358e63a009946f11dfea742c8e6c9ae3",
+          "target.srt": "818f93ed916ae88310e8f4ec21ddd4497ad373135628912b13068e19457d463f",
+          "aligned.json": "db64fa04300284bbc9b154d13ecf6b394baa86d77a7be644f00c4dbf877a16e7",
+          "spark.json": "10332bc67e760371faf1d7dcfa0046a336201e23be46e84361dfc07fb6e8c3dc",
+          "view.html": "8dbd2d03f9dc5aa753acfae3319c38e659ca3cd98ed0a6c5331dd2b31af421e1",
+          "review.csv": "4f225e2102e50e194e783ce6801b9f82b420ed2f718dce6a8e7aa4e4512990bb",
+          "review.json": "993099009d4081c11677c5682f3e180067d67ed85bb81bfaf0d0110e577c10b5",
+          "review.html": "c8c0636adef8094148acf4ad11eeb6062a05e71fc7d3cf0713aa8cc66ea1a255"
+        },
+        "outputs": {},
+        "executor": {
+          "operations.json": "567cfcd72722e702bcbd87e30a941129cb82a1730b4a003c6d0e6c5a719c82c3",
+          "audit.py": "29d26ba291ea03488cfa0801c9af38c3134a34ffd7c3ad9b0474dfc80cad34d0",
+          "execute.py": "3dd7d8e2e7c4e91ccc5dfa19ea7cdd3baebbef6da26a5fd9b927ef0147fb8140",
+          "tabular.py": "46b1fa14cfcc20257a5f0805a4e175a71117bf7b69f268427ac4eadb779ad9c7"
+        }
+      }
+    }
+  ],
+  "checks": {
+    "delivery": "passed",
+    "originalBytes": "unchanged"
+  }
+}

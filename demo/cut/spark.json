@@ -1,0 +1,321 @@
+{
+  "version": 1,
+  "model": {
+    "repo": "XHToken/Spark-X2.6-1.7B-GGUF",
+    "revision": "547ea7e236a6021ff027eab8e393f1bc38b6de81",
+    "file": "Spark-X2.6-1.7B-Q8_0.gguf",
+    "license": "Apache-2.0",
+    "size_bytes": 1820113440,
+    "sha256": "8d96279c95ae2be111576f3f599880598be0922efee15069b4d7e4dd96ef6ed4"
+  },
+  "harness": "241b2d51e9c5c8c6a12287e90ab6e1eddf0f18a6",
+  "runtime": {
+    "context": 4096,
+    "threads": 4,
+    "seed": 42,
+    "parallel": 1,
+    "flash": "on",
+    "cacheMiB": 256,
+    "device": "none",
+    "requestedLayers": 0,
+    "offload": null,
+    "build": "13368",
+    "temperature": 0,
+    "topK": 1,
+    "topP": 1,
+    "reasoning": "off",
+    "offline": true,
+    "initializationMs": 7346
+  },
+  "policyDigest": "4728c751d261da989e8a8ee37d7fda12c705a94b0a3191cb2f2d56c8ed578459",
+  "source": {
+    "source": "18f898bf5506053e48cad4cb4eff429931ef910654d3dee6a5bb5b2d165e2615",
+    "target": "cf5f0d0f6369f58c28b9295cc5632cdb7758f05f4192dd4975e7a0d3ddf2d484"
+  },
+  "rows": [
+    {
+      "id": 1,
+      "pairHash": "e45b6973babf7fbe8862268c0ae3209d56b18ad220c747b41dd094690ac2ada7",
+      "actionHash": "e45b6973babf7fbe8862268c0ae3209d56b18ad220c747b41dd094690ac2ada7",
+      "ms": 6503,
+      "tokens": {
+        "prompt": 330,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 2,
+      "pairHash": "800693be6a4eb0a34c448e543fcbf412a3a1e06fb0215a074c4f7c69bf88c375",
+      "actionHash": "800693be6a4eb0a34c448e543fcbf412a3a1e06fb0215a074c4f7c69bf88c375",
+      "ms": 1106,
+      "tokens": {
+        "prompt": 327,
+        "output": 7
+      },
+      "relation": "opposite",
+      "response": {
+        "relation": "opposite"
+      },
+      "repaired": false
+    },
+    {
+      "id": 3,
+      "pairHash": "5bd340ce3cfebe8bdf482fc5174b8f26c80c06dbd298623463f1c3c6a2f765e7",
+      "actionHash": "5bd340ce3cfebe8bdf482fc5174b8f26c80c06dbd298623463f1c3c6a2f765e7",
+      "ms": 1117,
+      "tokens": {
+        "prompt": 330,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 4,
+      "pairHash": "a780df20d499c6639b7ac9c59a32e4efe5ad136a1f6b83d396dc9c9e135379d9",
+      "actionHash": "1b81af90fbcac926a9da0e13364e7dcf2f0226db185413905b6a51f9ed7efc08",
+      "ms": 1098,
+      "tokens": {
+        "prompt": 329,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 5,
+      "pairHash": "e40fb422805c059da52cb57f448c1926e9c767c45b57f78bf94713c3845aa389",
+      "actionHash": "e40fb422805c059da52cb57f448c1926e9c767c45b57f78bf94713c3845aa389",
+      "ms": 1090,
+      "tokens": {
+        "prompt": 329,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 6,
+      "pairHash": "135c3b4b5850a8cd1076da7430683194e90010b1b8b96d45d1fce7bd500ea0a0",
+      "actionHash": "431293359626b51ce5d6ec99757dd1f9f5587964c1eb6f69ca8f09c91db386cf",
+      "ms": 1054,
+      "tokens": {
+        "prompt": 327,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 7,
+      "pairHash": "e93a3d194b1e62cae7b75905ef4b8706782b744d10aba9257b959bc235bb8998",
+      "actionHash": "5e895ec3a38b6218db883ebb5f511738d4961ed4447cbecefb1f9fedef587e6f",
+      "ms": 1073,
+      "tokens": {
+        "prompt": 329,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 8,
+      "pairHash": "6cd30291ba910d93dc18b7f7ec2053217c20238f6da86f05171f8ed2df3d424c",
+      "actionHash": "6cd30291ba910d93dc18b7f7ec2053217c20238f6da86f05171f8ed2df3d424c",
+      "ms": 1135,
+      "tokens": {
+        "prompt": 330,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 9,
+      "pairHash": "5414d0a353071af782ff8f4786b7aeac1d8a366e323269e92ea22966866a6b67",
+      "actionHash": "5414d0a353071af782ff8f4786b7aeac1d8a366e323269e92ea22966866a6b67",
+      "ms": 1182,
+      "tokens": {
+        "prompt": 328,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 10,
+      "pairHash": "fdcdbab5aa4fc59ea10d8249579a0f0b827fa1aaf7ca3683c51c0f637c37e24a",
+      "actionHash": "403c4b2e8b9b9ac09e6d3ef8a9585f302cd0e2f546ca69307e1490336434e803",
+      "ms": 1172,
+      "tokens": {
+        "prompt": 325,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 11,
+      "pairHash": "4a55a62325bafc6f34e874f853613c742dee619663f48c0474f20db8530f04ef",
+      "actionHash": "d60f86cc691afae65cccac46081b8bd9b906e2674a12e4e94056f8c63df5b6bf",
+      "ms": 1436,
+      "tokens": {
+        "prompt": 335,
+        "output": 7
+      },
+      "relation": "opposite",
+      "response": {
+        "relation": "opposite"
+      },
+      "repaired": false
+    },
+    {
+      "id": 12,
+      "pairHash": "f500945f27e519419a850d888d3178ff8ad02b0b665da051767e567e93a6032c",
+      "actionHash": "f500945f27e519419a850d888d3178ff8ad02b0b665da051767e567e93a6032c",
+      "ms": 1128,
+      "tokens": {
+        "prompt": 325,
+        "output": 7
+      },
+      "relation": "opposite",
+      "response": {
+        "relation": "opposite"
+      },
+      "repaired": false
+    },
+    {
+      "id": 13,
+      "pairHash": "f88aa06fedde9fc69ca9d9977fa6cf0e73d62a4b65452c7bf10f0d4f9150fa5e",
+      "actionHash": "6bd343d451ca5fd0bbd4d528dd0db1bc3c78aebd4cc04b1fb2f214bae417f3b9",
+      "ms": 1118,
+      "tokens": {
+        "prompt": 328,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 14,
+      "pairHash": "7a767932e4c4329219f7f4dbc815564c9c2688546f22d6a38254fcf1b3b46009",
+      "actionHash": "3e0445849db61af34cf5a17548d53eff58fc369a1bdf187323feab1289fd3c32",
+      "ms": 1182,
+      "tokens": {
+        "prompt": 330,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 15,
+      "pairHash": "5c5b4dfde52dca718c4efa9e9298302ff716271642142c8154be6a66a2a99463",
+      "actionHash": "c15ddeff21a8e0286c633dc905d9b19664855bfac1bc29b619963de81010782d",
+      "ms": 1160,
+      "tokens": {
+        "prompt": 328,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 16,
+      "pairHash": "fa76afab7a0d9394c70b33eff2f21a54565ef8eb5cc34ffcc49be7673fa7b721",
+      "actionHash": "0a42a6d0f2069ce2c75747fbd98409a9a4e1b31781827d39b1d4019d89269ef9",
+      "ms": 1287,
+      "tokens": {
+        "prompt": 328,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    },
+    {
+      "id": 17,
+      "relation": "unpaired",
+      "pairHash": "c70d4b15e5da864e165eb9d743025cc2a0a61c03108f1935debf19e407c1a6b9",
+      "actionHash": "c70d4b15e5da864e165eb9d743025cc2a0a61c03108f1935debf19e407c1a6b9",
+      "response": null
+    },
+    {
+      "id": 18,
+      "relation": "unpaired",
+      "pairHash": "b15c9e089548028bb290957cf8822e8e3717f00376fed317bb3e99961d1f5c67",
+      "actionHash": "b15c9e089548028bb290957cf8822e8e3717f00376fed317bb3e99961d1f5c67",
+      "response": null
+    },
+    {
+      "id": 19,
+      "pairHash": "f69b313847b46e48abb6879c79de0610207db4c8ab0ddf0d93176d93a6e5ad5b",
+      "actionHash": "f69b313847b46e48abb6879c79de0610207db4c8ab0ddf0d93176d93a6e5ad5b",
+      "ms": 1254,
+      "tokens": {
+        "prompt": 323,
+        "output": 7
+      },
+      "relation": "unclear",
+      "response": {
+        "relation": "unclear"
+      },
+      "repaired": false
+    },
+    {
+      "id": 20,
+      "pairHash": "96109c3cb227b745f22366c307629477f2606d0454c786a9fabca5a151132217",
+      "actionHash": "96109c3cb227b745f22366c307629477f2606d0454c786a9fabca5a151132217",
+      "ms": 1478,
+      "tokens": {
+        "prompt": 327,
+        "output": 6
+      },
+      "relation": "same",
+      "response": {
+        "relation": "same"
+      },
+      "repaired": false
+    }
+  ]
+}

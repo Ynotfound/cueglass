@@ -1,0 +1,117 @@
+{
+  "setup": "cut.key.json",
+  "policyDigest": "4728c751d261da989e8a8ee37d7fda12c705a94b0a3191cb2f2d56c8ed578459",
+  "rows": 20,
+  "baseline": {
+    "tp": [
+      2
+    ],
+    "fp": [
+      8
+    ],
+    "fn": [
+      5,
+      11,
+      12
+    ],
+    "precision": 0.5,
+    "recall": 0.25
+  },
+  "model": {
+    "tp": [
+      2,
+      11,
+      12
+    ],
+    "fp": [],
+    "fn": [
+      5
+    ],
+    "precision": 1,
+    "recall": 0.75
+  },
+  "quantity": {
+    "expected": [
+      4,
+      7,
+      11,
+      13,
+      16
+    ],
+    "seen": [
+      4,
+      7,
+      11,
+      13,
+      16
+    ],
+    "exact": true
+  },
+  "unpaired": {
+    "expected": [
+      17,
+      18
+    ],
+    "seen": [
+      17,
+      18
+    ],
+    "exact": true
+  },
+  "urgent": {
+    "total": 10,
+    "queued": [
+      2,
+      4,
+      5,
+      7,
+      11,
+      12,
+      13,
+      16,
+      17,
+      18
+    ],
+    "unflagged": []
+  },
+  "unclear": {
+    "total": 1,
+    "queued": [
+      19
+    ],
+    "unflagged": []
+  },
+  "controls": {
+    "total": 9,
+    "queued": [],
+    "unflagged": [
+      1,
+      3,
+      6,
+      8,
+      9,
+      10,
+      14,
+      15,
+      20
+    ]
+  },
+  "stateCheck": [
+    5
+  ],
+  "runtime": {
+    "calls": 18,
+    "sumMs": 26573,
+    "medianMs": 1147.5,
+    "maxMs": 6503,
+    "elapsedMsToVerification": 53793
+  },
+  "checks": {
+    "coverage": true,
+    "orphanAndValue": true,
+    "spark": true,
+    "actionReview": true,
+    "controls": true
+  },
+  "met": true
+}
